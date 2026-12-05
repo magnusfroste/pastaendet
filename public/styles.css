@@ -1,0 +1,159 @@
+/* Påståendet – stil. Papper + en accentfärg, inga externa typsnitt. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+
+:root {
+  --papper: #f6f1e5;
+  --text: #2b2b2b;
+  --accent: #3f7d5c;
+  --mork: #2f5c44;
+  --stjarna: #e8b53a;
+  --fel: #c0392b;
+  --kort: #ffffff;
+}
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  touch-action: manipulation;
+  overscroll-behavior: none;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--papper);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* ---------- HUD ---------- */
+.hud {
+  flex: 0 0 auto;
+  padding: 10px 14px 6px calc(84px + env(safe-area-inset-left));
+}
+.hud-rad { display: flex; align-items: center; gap: 10px; }
+.hud-niva, .hud-upg, .hud-stjarnor {
+  font-size: 20px; font-weight: 700; color: var(--mork);
+}
+.hud-stjarnor { color: #a8761a; margin-left: auto; }
+.hud-knapp {
+  min-width: 48px; min-height: 48px; border-radius: 12px;
+  border: 2px solid var(--mork); background: var(--kort);
+  font-size: 22px; font-weight: 700; color: var(--mork);
+  cursor: pointer;
+}
+
+/* ---------- spelplan ---------- */
+#spela {
+  flex: 1 1 auto;
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 4px 14px 14px calc(84px + env(safe-area-inset-left));
+  max-width: 900px; width: 100%; margin: 0 auto;
+}
+
+.kort-lada {
+  background: var(--kort);
+  border: 2px solid var(--mork);
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.etikett {
+  display: inline-block;
+  background: var(--accent); color: #fff;
+  font-size: 14px; font-weight: 700; letter-spacing: 1px;
+  padding: 3px 10px; border-radius: 8px; margin-bottom: 8px;
+}
+.pastaende { font-size: 24px; font-weight: 700; line-height: 1.35; }
+.kallrad { margin-top: 10px; font-size: 18px; line-height: 1.4; color: #4a4a4a; }
+
+.frag-rad { display: flex; align-items: center; gap: 8px; }
+.fragrad {
+  font-size: 20px; font-weight: 700; color: var(--mork);
+}
+.fragrad.blinkar { animation: blink 0.6s ease 2; }
+@keyframes blink { 50% { opacity: 0.25; } }
+
+.svar-rad {
+  display: flex; flex-direction: column; gap: 10px;
+}
+.val-kort {
+  min-height: 96px;
+  border: 2px solid var(--mork); border-radius: 14px;
+  background: var(--kort); color: var(--text);
+  font-size: 20px; line-height: 1.35; font-weight: 600;
+  text-align: left; padding: 14px 16px;
+  cursor: pointer; width: 100%;
+}
+.val-kort:active { transform: scale(0.985); }
+.val-kort.ratt-val { background: var(--accent); border-color: var(--mork); color: #fff; }
+.val-kort.fel-val { background: #f3d6d1; border-color: var(--fel); color: var(--fel); }
+.val-kort.pulsar { animation: puls 0.8s ease-in-out infinite; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(63,125,92,0.35); }
+@keyframes puls { 50% { box-shadow: 0 0 0 10px rgba(63,125,92,0.15); } }
+
+.fblad {
+  font-size: 19px; line-height: 1.4;
+  background: #fff8e6; border: 2px dashed var(--stjarna);
+  border-radius: 12px; padding: 10px 12px;
+}
+.nasta-rad { display: flex; justify-content: center; min-height: 56px; }
+/* Nästa-raden behåller sin plats även innan svaret, så korten inte hoppar. */
+.nasta-rad[hidden] { display: flex !important; visibility: hidden; }
+.nasta {
+  min-width: 160px; min-height: 56px;
+  border: 2px solid var(--mork); border-radius: 14px;
+  background: var(--stjarna); color: #4a3a08;
+  font-size: 22px; font-weight: 700; cursor: pointer;
+}
+
+/* ---------- skärmar ---------- */
+.skarm {
+  position: fixed; inset: 0; z-index: 20;
+  background: var(--papper);
+  display: flex; align-items: center; justify-content: center;
+  padding: calc(84px + env(safe-area-inset-left)) 20px 20px;
+}
+.start-lada, .slut-lada {
+  max-width: 560px; width: 100%;
+  background: var(--kort); border: 2px solid var(--mork); border-radius: 18px;
+  padding: 24px; text-align: center;
+  display: flex; flex-direction: column; gap: 12px; align-items: center;
+  max-height: 92vh; overflow: auto;
+}
+.start-kott, .slut-kott { width: 96px; height: 100px; }
+.start-kott .kotten, .slut-kott .kotten { width: 96px; height: 100px; }
+h1 { font-size: 34px; color: var(--mork); }
+h2 { font-size: 26px; color: var(--mork); }
+.underrubrik { font-size: 20px; color: #555; }
+
+.play, .fortsatt, .replay {
+  min-width: 220px; min-height: 60px;
+  border: 2px solid var(--mork); border-radius: 16px;
+  background: var(--accent); color: #fff;
+  font-size: 24px; font-weight: 700; cursor: pointer;
+}
+.replay { background: var(--stjarna); color: #4a3a08; }
+
+.vuxen {
+  width: 100%; text-align: left;
+  border-top: 2px solid #e4dcc8; margin-top: 8px; padding-top: 10px;
+  font-size: 15px; color: #4a4a4a;
+}
+.vuxen summary { cursor: pointer; font-weight: 700; font-size: 16px; color: var(--mork); }
+.vuxen p { margin: 6px 0; line-height: 1.45; }
+.lgr22 { font-style: italic; }
+
+.stjarnor-stor { font-size: 30px; font-weight: 700; color: #a8761a; }
+
+/* ---------- mindre skärmar ---------- */
+@media (max-width: 600px) {
+  .pastaende { font-size: 21px; }
+  .kallrad, .fragrad { font-size: 18px; }
+  .val-kort { min-height: 84px; font-size: 19px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .val-kort.pulsar, .fragrad.blinkar { animation: none; }
+  .val-kort.pulsar { box-shadow: 0 0 0 5px rgba(63,125,92,0.35); }
+}

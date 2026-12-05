@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Påståendet – vem säger det, och vad visar siffrorna?</title>
+<meta name="description" content="Granska påståenden om hälsa och miljö: vem säger det, vad visar siffrorna och vad får man säga? Kemi åk 7–9.">
+<meta name="skolappar:kotten" content="top-left">
+<link rel="manifest" href="site.webmanifest">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--papper:#f6f1e5;--text:#2b2b2b;--accent:#3f7d5c;--mork:#2f5c44;--stjarna:#e8b53a;--fel:#c0392b;--kort:#ffffff;}
+</style>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hud" id="hud">
+  <div class="hud-rad">
+    <span class="hud-niva" id="hudniva" aria-label="Nivå">Nivå 1</span>
+    <span class="hud-upg" id="hudupg" aria-label="Uppgift">1/5</span>
+    <span class="hud-stjarnor" id="hudstjarnor" aria-label="Stjärnor">0 ★</span>
+    <button class="hud-knapp" id="hjalpknapp" aria-label="Hjälp – säg frågan igen">?</button>
+    <button class="hud-knapp" id="ljudknapp" aria-label="Stäng av ljud">🔊</button>
+  </div>
+</header>
+
+<main id="spela" hidden>
+  <section class="kort-lada">
+    <div class="etikett" id="etikett" aria-label="Källtyp"></div>
+    <div class="pastaende" id="pastaende" lang="sv"></div>
+    <div class="kallrad" id="kallrad"></div>
+  </section>
+  <div class="frag-rad"><span class="fragrad" id="fragrad"></span></div>
+  <div class="svar-rad" id="svarrad" role="group" aria-label="Svar"></div>
+  <p class="fblad" id="fblad" hidden></p>
+  <div class="nasta-rad" id="nastarad" hidden>
+    <button class="nasta" id="nastaknapp">Nästa</button>
+  </div>
+</main>
+
+<div id="startskarm" class="skarm">
+  <div class="start-lada">
+    <div id="start-kott" class="start-kott"></div>
+    <h1>Påståendet</h1>
+    <p class="underrubrik">Vem säger det – och vad visar siffrorna?</p>
+    <button class="play" aria-label="Börja spela">Börja</button>
+    <details class="vuxen">
+      <summary>För den vuxne</summary>
+      <p>Granska påståenden om hälsa och miljö i tre steg: vem säger det, vad visar siffrorna och vad får man säga. <strong>Kemi åk 7–9.</strong></p>
+      <p class="lgr22">Kursplan, kemi åk 7–9: ”Informationssökning, kritisk granskning och användning av information som rör kemi. Argumentation och ställningstaganden i aktuella frågor som rör miljö och hälsa.”</p>
+      <p>Övningspåståendena är påhittade – produkter, personer och siffror finns bara i spelet.</p>
+      <p>Röst: OmniVoice · CC BY-NC.</p>
+    </details>
+  </div>
+</div>
+
+<div id="nivaklar" class="skarm" hidden>
+  <div class="slut-lada">
+    <div class="slut-kott" id="nivaklar-kott"></div>
+    <h2 id="nivaklar-titel">Nivå 1 klar!</h2>
+    <p class="stjarnor-stor" id="nivaklar-stjarnor">0 ★</p>
+    <button class="fortsatt">Fortsätt</button>
+  </div>
+</div>
+
+<div id="slutskarm" class="skarm" hidden>
+  <div class="slut-lada">
+    <div class="slut-kott" id="slut-kott"></div>
+    <h2>Alla påståenden är granskade!</h2>
+    <p class="stjarnor-stor" id="slut-stjarnor">0 ★ av 15</p>
+    <button class="replay" aria-label="Spela igen">↻ Spela igen</button>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script src="ljud/lines.js"></script>
+<script src="ljud/rosten.js"></script>
+<script src="app.js"></script>
+<script src="https://www.skolappar.org/kotten.js" defer></script>
+</body>
+</html>
