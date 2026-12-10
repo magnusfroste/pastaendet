@@ -194,6 +194,7 @@
   function visaNasta() {
     els.nastarad.hidden = false;
     els.nastaknapp.textContent = (S.niva === 3 && S.i === 4) ? "Se resultatet" : "Nästa";
+    els.nastaknapp.scrollIntoView({ block: "nearest" });
   }
 
   function nasta() {

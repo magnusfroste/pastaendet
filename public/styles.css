@@ -51,6 +51,8 @@ body {
   display: flex; flex-direction: column; gap: 12px;
   padding: 4px 14px 14px calc(84px + env(safe-area-inset-left));
   max-width: 900px; width: 100%; margin: 0 auto;
+  /* på en telefon ryms inte allt: spelplanen rullar, så att förklaringen och Nästa går att nå */
+  min-height: 0; overflow-y: auto;
 }
 
 .kort-lada {
